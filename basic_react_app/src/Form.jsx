@@ -1,0 +1,50 @@
+
+import { useState } from "react";
+
+export default function Forms() {
+    let [formData, setFormData] = useState({
+        fullName: "",
+        username: "",
+        password: "",
+    });
+
+    // let handleNameChange = (event) =>{
+    //     setName(event.target.value);
+    // }
+
+    let handleInputChange = (event) => {
+        setFormData((currData) => {
+            
+            return { ...currData , [event.target.name] : event.target.value };
+        })
+    }
+
+    let handleSubmit = (event) => {
+        event.preventDefault();
+        console.log(formData);
+        setFormData({
+            fullName: "",
+            username: "",
+            password: "",
+        })
+    }
+
+    return (
+        <form onSubmit={handleSubmit}>
+
+            <label htmlFor="name">Enter your Full name: </label>
+            <input type="text" placeholder="Enter your name" value={formData.fullName} onChange={handleInputChange} id="fullName" name="fullName" />
+            <br />
+
+            <label htmlFor="name">Enter your username: </label>
+            <input type="text" placeholder="Enter your name" value={formData.username} onChange={handleInputChange} id="username" name="username" />
+            <br />
+
+            <label htmlFor="name">Enter your password: </label>
+            <input type="password" placeholder="Enter your password" value={formData.password} onChange={handleInputChange} id="password" name="password" />
+            <br />
+
+            <button>Submit</button>
+        </form>
+    )
+}
